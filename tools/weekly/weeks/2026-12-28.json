@@ -1,0 +1,82 @@
+{
+ "monday": "2026-12-28",
+ "photos": {
+  "animals": {
+   "file": "namo_1.jpg",
+   "cy": 0.06
+  },
+  "signs": {
+   "file": "kiff_1.jpg",
+   "cx": 0.45,
+   "cy": 0.0,
+   "z": 1.15
+  },
+  "tarot": {
+   "file": "kylaa_1.jpg",
+   "badges": [
+    [
+     421,
+     915
+    ],
+    [
+     533,
+     890
+    ],
+    [
+     651,
+     890
+    ],
+    [
+     770,
+     935
+    ]
+   ]
+  }
+ },
+ "animals_hook": [
+  "Find your birth year.",
+  "It knows you too well."
+ ],
+ "signs_hook": [
+  "You’re tired, not lazy.",
+  "Find your sign."
+ ],
+ "tarot_hook": [
+  "what should you know",
+  "this week?"
+ ],
+ "animals": {
+  "RAT": "You say yes too fast. This week, sleep on it first.",
+  "OX": "You carry it all quietly. Let one person help you.",
+  "TIGER": "You want to start right now. Rest first, then go all in.",
+  "RABBIT": "You read every room. This week, check how you feel too.",
+  "DRAGON": "Big plans, little sleep. Pick one and finish it.",
+  "SNAKE": "You already know the answer. Stop asking five people.",
+  "HORSE": "Monday may feel heavy. Go slow. It gets lighter.",
+  "GOAT": "You miss someone. One short message is enough.",
+  "MONKEY": "You joke when you’re tired. This time, just say you’re tired.",
+  "ROOSTER": "You fix what nobody sees. Leave one thing unfixed.",
+  "DOG": "You show up for everyone. Save one night for yourself.",
+  "PIG": "You always give one more chance. Give yourself one too."
+ },
+ "signs": {
+  "ARIES": "You want it settled today. Let one thing wait.",
+  "TAURUS": "You don’t hate change. You hate being rushed. Go slow.",
+  "GEMINI": "Ten chats open, one real talk missing. Have that one.",
+  "CANCER": "You remember who forgot you. Text the one who didn’t.",
+  "LEO": "You cheer for everyone. Let someone cheer for you.",
+  "VIRGO": "Your new year list is too long. Keep three things.",
+  "LIBRA": "You keep the peace. This week, say what you want first.",
+  "SCORPIO": "Venus is in your sign. Say it. Don’t test them.",
+  "SAGITTARIUS": "You’re already planning to leave. Stay one more hour.",
+  "CAPRICORN": "The Sun is in your sign. Rest counts as work too.",
+  "AQUARIUS": "You look far away. You’re just thinking. Tell someone.",
+  "PISCES": "You feel everyone’s mood. Check your own first."
+ },
+ "tarot": [
+  9,
+  21,
+  18,
+  13
+ ]
+}

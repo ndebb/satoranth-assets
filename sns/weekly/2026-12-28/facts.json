@@ -1,0 +1,49 @@
+{
+ "week": "DEC 28 – JAN 3",
+ "tarot": [
+  "THE HERMIT",
+  "THE WORLD",
+  "THE MOON",
+  "DEATH"
+ ],
+ "tarot_ids": [
+  9,
+  21,
+  18,
+  13
+ ],
+ "readings": [
+  "1. the hermit: one quiet night will help you.",
+  "2. the world: finish it. then celebrate.",
+  "3. the moon: don’t guess. ask them.",
+  "4. death: one old thing ends. make room."
+ ],
+ "animal_days": {
+  "RAT": "Tue",
+  "OX": "Mon",
+  "TIGER": "Sun",
+  "RABBIT": "Thu",
+  "DRAGON": "Mon",
+  "SNAKE": "Tue",
+  "HORSE": "Wed",
+  "GOAT": "Sun",
+  "MONKEY": "Sat",
+  "ROOSTER": "Fri",
+  "DOG": "Thu",
+  "PIG": "Wed"
+ },
+ "sign_days": {
+  "ARIES": "Sun night",
+  "TAURUS": "Mon + Tue",
+  "GEMINI": "Wed + Thu",
+  "CANCER": "Fri + Sat + Sun",
+  "LEO": "Sun night",
+  "VIRGO": "Mon + Tue",
+  "LIBRA": "Wed + Thu",
+  "SCORPIO": "Fri + Sat + Sun",
+  "SAGITTARIUS": "Sun night",
+  "CAPRICORN": "Mon + Tue",
+  "AQUARIUS": "Wed + Thu",
+  "PISCES": "Fri + Sat + Sun"
+ }
+}
