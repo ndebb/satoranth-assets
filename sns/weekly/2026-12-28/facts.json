@@ -1,10 +1,10 @@
 {
  "week": "DEC 28 – JAN 3",
  "tarot": [
-  "THE HERMIT",
-  "THE STAR",
-  "THE MOON",
-  "DEATH"
+  "the hermit",
+  "the star",
+  "the moon",
+  "death"
  ],
  "tarot_ids": [
   9,
@@ -13,10 +13,10 @@
   13
  ],
  "readings": [
-  "1. the hermit: one quiet night will help you.",
-  "2. the star: you’re healing. keep going.",
-  "3. the moon: don’t guess. ask them.",
-  "4. death: one old thing ends. make room."
+  "1 · the hermit, upright: step back a little. one quiet night will help you think.",
+  "2 · the star, reversed: hope feels far right now. rest first. it comes back.",
+  "3 · the moon, upright: it’s not clear yet. don’t guess in the dark. ask.",
+  "4 · death, reversed: you’re holding something that’s already over. let go slowly."
  ],
  "animal_days": {
   "RAT": "Tue",

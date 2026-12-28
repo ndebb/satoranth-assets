@@ -95,11 +95,11 @@ for p in range(3):four(f'{O}/ANIMALS_{p+2}.jpg','YOUR ANIMAL',[(AN[i],AC[i],year
 cover(f'{O}/SIGNS_1.jpg',P['signs'],'12 SIGNS','별자리 운세 · 星座占い · 星座运势',*J['signs_hook'],'KIFF',J.get('signs_circle',(905,370)))
 for p in range(3):four(f'{O}/SIGNS_{p+2}.jpg','YOUR SIGN',[(SG[i],SN[i],SD[i],J['signs'][SG[i]],sd[i]) for i in range(p*4,p*4+4)],'Best day = the Moon is in a sign of your element (New York time).')
 # --- tarot reel
-TA=[('THE FOOL','say yes to','something new.'),('THE MAGICIAN','you have enough','to start now.'),('THE HIGH PRIESTESS','stop asking.','you already know.'),('THE EMPRESS','rest first.','good things grow.'),('THE EMPEROR','one clear rule','saves your week.'),('THE HIEROPHANT','ask someone who','did it before.'),('THE LOVERS','choose.','don’t wait to be chosen.'),('THE CHARIOT','pick one way','and go.'),('STRENGTH','stay soft.','that’s your power.'),('THE HERMIT','one quiet night','will help you.'),('WHEEL OF FORTUNE','the plan changes.','let it.'),('JUSTICE','say it honestly.','keep it kind.'),('THE HANGED MAN','wait a little.','look again.'),('DEATH','one old thing ends.','make room.'),('TEMPERANCE','not too much.','not too little.'),('THE DEVIL','put the phone down.','you know who.'),('THE TOWER','a surprise comes.','it clears the air.'),('THE STAR','you’re healing.','keep going.'),('THE MOON','don’t guess.','ask them.'),('THE SUN','let people see','you happy.'),('JUDGEMENT','forgive the old you.','start again.'),('THE WORLD','finish it.','then celebrate.')]
-RO='0 I II III IV V VI VII VIII IX X XI XII XIII XIV XV XVI XVII XVIII XIX XX XXI'.split()
 OK=[1,2,5,9,12,13,14,17,18] # well-kept 1450s cards without nudity; do not widen without looking at tarot_cards/
 pick=J.get('tarot') or random.SystemRandom().sample([i for i in OK if i not in J.get('tarot_last',[])],4)
+rev=J.get('tarot_rev') or [random.SystemRandom().randrange(2) for _ in range(4)];J['tarot_rev']=rev
 J['tarot']=pick;json.dump(J,open(sys.argv[1],'w'),ensure_ascii=False,indent=1)
 subprocess.run([sys.executable,D+'/tarot_reel.py',sys.argv[1],f'{O}/TAROT.mp4'],check=True)
-json.dump(dict(week=RANGE,tarot=[TA[n][0] for n in pick],tarot_ids=pick,readings=[f'{i+1}. {TA[n][0].lower()}: {TA[n][1]} {TA[n][2]}' for i,n in enumerate(pick)],animal_days={AN[i]:ad[i] for i in range(12)},sign_days={SG[i]:sd[i] for i in range(12)}),open(f'{O}/facts.json','w'),ensure_ascii=False,indent=1)
+sys.path.insert(0,D);from tarot_text import NAMES,MEAN
+json.dump(dict(week=RANGE,tarot=[NAMES[n] for n in pick],tarot_ids=pick,readings=[f'{i+1} · {NAMES[n]}, '+('reversed' if rev[i] else 'upright')+': '+MEAN[n][rev[i]] for i,n in enumerate(pick)],animal_days={AN[i]:ad[i] for i in range(12)},sign_days={SG[i]:sd[i] for i in range(12)}),open(f'{O}/facts.json','w'),ensure_ascii=False,indent=1)
 print(open(f'{O}/facts.json').read())
