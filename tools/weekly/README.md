@@ -18,3 +18,4 @@ Owner order 2026-12-28: every Sunday night to Monday, post this week's fortune a
 - `tarot_cards/`: Visconti-Sforza deck, c. 1450, public domain, Wikimedia Commons via github.com/mixvlad/TarotCards. Never use the 1971 U.S. Games Rider deck.
 - A new KYLAA photo needs its own `motion` and `badges` numbers in the JSON. Test with `python3 tarot_reel.py week.json t 1.45,1.55,3,9` and look at the eyes.
 - After rendering, save the drawn ids as `tarot` in the week JSON so the video can be rebuilt.
+- `card_back.png` is the approved KPOP WITCH card back (clock, moon and stars). The owner chose it on 2026-12-28; do not draw another one.

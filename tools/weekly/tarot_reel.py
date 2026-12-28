@@ -104,23 +104,12 @@ def scene1(t):
         k=max(0,math.sin(2*math.pi*(t-1-i*.75)/3.2))**2;x=cx+(x-cx)*z+6*math.sin(.5*t);y=cy+(y-15*k-cy)*z;b=badge(i,1.05+.28*k,min(1,max(0,(t-.4-i*.15)/.4)));f=pil(f,b,x-b.width/2,y-b.height/2)
     return f
 BG=cv2.GaussianBlur(cv2.resize(IM[900:1920,220:794],(W,H),interpolation=cv2.INTER_CUBIC),(0,0),26);BG=(BG*np.array([.50,.40,.62])).astype(np.uint8)
-CW,CH=600,1200;MID=[(362,790),(718,790),(362,1420),(718,1420)];LAST=[(330,620),(750,620),(330,1330),(750,1330)]
+CW,CH=600,1200;BH=952;MID=[(318,770),(762,770),(318,1430),(762,1430)];LAST=[(330,620),(750,620),(330,1330),(750,1330)]
 def cardimg(n):
     m=Image.open(f'{D}/tarot_cards/{n:02d}.jpg').convert('RGB');w,h=m.size;m=m.crop((int(w*.018),int(h*.012),int(w*.982),int(h*.988))).resize((CW,CH),Image.LANCZOS);return edge(m)
 def edge(m):
     a=Image.new('L',(CW*2,CH*2),0);ImageDraw.Draw(a).rounded_rectangle((0,0,CW*2-1,CH*2-1),36,fill=255);m=m.convert('RGBA');m.putalpha(a.resize((CW,CH),Image.LANCZOS));return m
-def backimg():
-    S=1;c=Image.new('RGB',(CW*S,CH*S));d=ImageDraw.Draw(c);w,h=CW*S,CH*S
-    for y in range(h):t=y/h;d.line((0,y,w,y),fill=(int(34+40*t),int(10+18*t),int(92+80*t)))
-    G=(214,184,110);d.rounded_rectangle((18,18,w-18,h-18),30,outline=G,width=4);d.rounded_rectangle((34,34,w-34,h-34),22,outline=G,width=2);cx,cy=w/2,h/2
-    for r in(210,196,120,112):d.ellipse((cx-r,cy-r,cx+r,cy+r),outline=G,width=3)
-    for i in range(32):
-        a=i*math.pi/16;r=196 if i%2 else 172;d.line((cx+120*math.cos(a),cy+120*math.sin(a),cx+r*math.cos(a),cy+r*math.sin(a)),fill=G,width=3)
-    d.ellipse((cx-70,cy-70,cx+70,cy+70),fill=G);d.ellipse((cx-38,cy-82,cx+94,cy+50),fill=(52,18,130))
-    for sx,sy in((.5,.17),(.5,.83),(.2,.1),(.8,.1),(.2,.9),(.8,.9)):
-        x,y=w*sx,h*sy;r=20;d.polygon([(x,y-r),(x+5,y-5),(x+r,y),(x+5,y+5),(x,y+r),(x-5,y+5),(x-r,y),(x-5,y-5)],fill=G)
-    return edge(c.resize((CW,CH),Image.LANCZOS))
-BK=backimg();FR=[cardimg(n) for n in ids];HALO=small(540,960,1,1,(0,0,0))
+BK=Image.open(D+'/card_back.png').convert('RGBA');FR=[cardimg(n) for n in ids];HALO=small(540,960,1,1,(0,0,0))
 def halo(f,x,y,w,h,a):
     s=np.zeros((H//8,W//8),np.float32);cv2.rectangle(s,(int((x-w/2)/8),int((y-h/2)/8)),(int((x+w/2)/8),int((y+h/2)/8)),1.,-1);s=cv2.resize(cv2.GaussianBlur(s,(0,0),7),(W,H));return cv2.add(f,(s[...,None]*np.array([235,180,90])*a).clip(0,255).astype(np.uint8))
 FACE=[im.rotate(180) if REV[i] else im for i,im in enumerate(FR)]
@@ -141,7 +130,7 @@ def scene2(t):
     if t<T2: # notice + countdown
         for i,(x,y) in enumerate(MID):
             y+=8*math.sin(1.5*t+i*1.4);x+=4*math.sin(1.1*t+i);e=min(1,max(0,(u-.1*i)/.6));e=1-(1-e)**3;d=1-.55*fade(t,TC,T2+1,.3)
-            f=halo(f,x,y,300,600,.12*e*d);f=put(f,BK,x,y+(1-e)*60,300,600,e*d);b=badge(i,1.45,e*d);f=pil(f,b,x-b.width/2,y-b.height/2+212)
+            f=halo(f,x,y,395,627,.16*e*d);f=put(f,BK,x,y+(1-e)*60,395,627,e*d);b=badge(i,1.7,e*d);f=pil(f,b,x-b.width/2,y-b.height/2+205)
         dust(f,t)
         if t<TB-.1:f=tline(f,typed(L1,t,TA),L1,290,92)
         else:f=tline(f,L1,L1,222,62,.75);f=tline(f,typed(L2,t,TB),L2,330,100)
@@ -150,7 +139,7 @@ def scene2(t):
             gl=cv2.resize(cv2.GaussianBlur(cv2.resize(np.array(a),(W//4,H//4)),(0,0),12),(W,H)).astype(np.float32)/255;f=cv2.add(f,(gl[...,None]*np.array([170,90,255])*1.5*o).clip(0,255).astype(np.uint8));b=(np.array(a)/255*o)[...,None];f=(f*(1-b)+255*b).astype(np.uint8)
     elif t<T3: # one big card at a time
         i=int((t-T2)/FL);q=(t-T2)-i*FL;p=min(1,q/.6);p=p*p*(3-2*p);c=math.cos(math.pi*p);out=min(1,(FL-q)/.18);inn=min(1,q/.15);im=FACE[i] if c<0 else BK;y=1160+6*math.sin(2*t);n=ids[i]
-        f=halo(f,540,y,560,1140,(.25+.5*math.sin(math.pi*p))*out);f=put(f,im,540,y,CW*abs(c),CH*(1+.04*math.sin(math.pi*p)),out*inn);dust(f,t);o=fade(q,.4,FL+.05,.2)
+        f=halo(f,540,y,560,1140,(.25+.5*math.sin(math.pi*p))*out);f=put(f,im,540,y,CW*abs(c),(BH+(CH-BH)*p)*(1+.04*math.sin(math.pi*p)),out*inn);dust(f,t);o=fade(q,.4,FL+.05,.2)
         f=lay(f,f'n{i}',[(170,f'number {i+1}',60),(278,f'{ROMAN[n]} · {NAMES[n]}',112),(388,DIR[REV[i]]+('  ↓' if REV[i] else '  ↑'),76)],o)
     else:
         e=min(1,(t-T3)/.4)
