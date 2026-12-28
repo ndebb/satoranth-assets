@@ -97,57 +97,9 @@ for p in range(3):four(f'{O}/SIGNS_{p+2}.jpg','YOUR SIGN',[(SG[i],SN[i],SD[i],J[
 # --- tarot reel
 TA=[('THE FOOL','say yes to','something new.'),('THE MAGICIAN','you have enough','to start now.'),('THE HIGH PRIESTESS','stop asking.','you already know.'),('THE EMPRESS','rest first.','good things grow.'),('THE EMPEROR','one clear rule','saves your week.'),('THE HIEROPHANT','ask someone who','did it before.'),('THE LOVERS','choose.','don’t wait to be chosen.'),('THE CHARIOT','pick one way','and go.'),('STRENGTH','stay soft.','that’s your power.'),('THE HERMIT','one quiet night','will help you.'),('WHEEL OF FORTUNE','the plan changes.','let it.'),('JUSTICE','say it honestly.','keep it kind.'),('THE HANGED MAN','wait a little.','look again.'),('DEATH','one old thing ends.','make room.'),('TEMPERANCE','not too much.','not too little.'),('THE DEVIL','put the phone down.','you know who.'),('THE TOWER','a surprise comes.','it clears the air.'),('THE STAR','you’re healing.','keep going.'),('THE MOON','don’t guess.','ask them.'),('THE SUN','let people see','you happy.'),('JUDGEMENT','forgive the old you.','start again.'),('THE WORLD','finish it.','then celebrate.')]
 RO='0 I II III IV V VI VII VIII IX X XI XII XIII XIV XV XVI XVII XVIII XIX XX XXI'.split()
-pick=J.get('tarot') or random.SystemRandom().sample([i for i in range(22) if i not in J.get('tarot_last',[])],4)
-VW,VH,FPS=1080,1920,24;base=crop(P['tarot']['file'],.5,0,1,VW/VH);BAD=P['tarot']['badges']
-sh=Image.new('L',(1,VH));[sh.putpixel((0,y),int(max(0,150*(1-y/620)))) for y in range(VH)];base.paste((20,6,50),mask=sh.resize((VW,VH)))
-base.paste(LG,(VW-350,60),LG)
-SF=lambda z:F(D+'/fonts/CrimsonText-Regular.ttf',z)
-def soft(c,x,y,t,f,fill=WHITE):
-    s=Image.new('L',c.size,0);ImageDraw.Draw(s).text((x,y),t,font=f,fill=255,anchor='mm');c.paste((18,6,44),mask=s.filter(ImageFilter.GaussianBlur(12)).point(lambda v:min(255,int(v*2.2))));ImageDraw.Draw(c).text((x,y),t,font=f,fill=fill,anchor='mm')
-def words(c,k,a,b,s=None): # owner rule: soft white serif on videos, never over the face
-    soft(c,540,182,k,SF(40),LAV);soft(c,540,252,a,fit(SF,a,900,76));soft(c,540,334,b,fit(SF,b,900,76))
-    if s:soft(c,540,1440,s,fit(SF,s,900,58))
-def badge(c,i,on=1,s=1.):
-    x,y=BAD[i];r=int(38*s);l=Image.new('RGBA',(r*2+8,)*2);d=ImageDraw.Draw(l);d.ellipse((4,4,r*2+4,r*2+4),fill=YEL+(255,));d.text((r+4,r+3),str(i+1),font=A(int(48*s)),fill=INK+(255,),anchor='mm')
-    if on<1:l.putalpha(l.split()[3].point(lambda v:int(v*on)))
-    c.paste(l,(int(x-r-4),int(y-r-4)),l)
-def card(n,back=False):
-    w,h=470,760;c=Image.new('RGB',(w,h),(52,18,130));d=ImageDraw.Draw(c)
-    for y in range(h):t=y/h;d.line((0,y,w,y),fill=(int(40+70*t),int(12+26*t),int(104+110*t)))
-    circle(c,w//2,h//2-(0 if back else 30),190,.9 if back else .5);d=ImageDraw.Draw(c);d.rounded_rectangle((14,14,w-14,h-14),24,outline=YEL,width=5)
-    if not back:d.text((w//2,h//2-30),RO[n],font=fit(SF,RO[n],240,180),fill=WHITE,anchor='mm');t=TA[n][0];d.text((w//2,h-92),t,font=fit(SF,t,w-80,54),fill=WHITE,anchor='mm')
-    m=Image.new('L',(w,h),0);ImageDraw.Draw(m).rounded_rectangle((0,0,w-1,h-1),30,fill=255);c.putalpha(m);return c
-BK=card(0,True);FR=[card(n) for n in pick]
-PICKT,REV,END=5.0,2.6,2.2;DUR=PICKT+4*REV+END
-hook=base.copy();words(hook,'YOUR TAROT · '+RANGE,*J['tarot_hook'],'pick 1, 2, 3 or 4')
-res=[]
-for i,n in enumerate(pick):
-    c=base.copy();c=Image.blend(c,Image.new('RGB',c.size,(24,8,58)),.45);words(c,f'you picked {i+1}',TA[n][1],TA[n][2]);res.append(c)
-end=base.copy();words(end,'KYLAA, your AI witch','which number','did you pick?','tell me below')
-def snd():
-    sr=44100;n=int(DUR*sr);o=np.zeros(n);t=np.arange(n)/sr
-    for f in(110,164.81,220,277.18):o+=.045*np.sin(2*np.pi*f*t+np.sin(2*np.pi*.13*t))*(.7+.3*np.sin(2*np.pi*.2*t+f))
-    def bell(at,f,v):
-        i=int(at*sr);q=np.arange(min(n-i,int(2.2*sr)))/sr
-        for k,a in((1,1),(2.76,.45),(5.4,.2)):o[i:i+len(q)]+=v*a*np.sin(2*np.pi*f*k*q)*np.exp(-q*(2.2+k))
-    for k in range(4):bell(1+k,554.37*[1,1.125,1.25,1.5][k],.07)
-    for k in range(4):bell(PICKT+k*REV+.25,880*[1,1.125,1.25,1.5][k],.13)
-    bell(DUR-END,1108.7,.12);e=np.minimum(1,np.minimum(t/.4,(DUR-t)/.8));o*=e;o=np.stack([o,np.roll(o,300)],1);p='/tmp/_w.wav'
-    import wave;w=wave.open(p,'wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(sr);w.writeframes((np.clip(o/np.abs(o).max()*.7,-1,1)*32767).astype('<i2').tobytes());w.close();return p
-p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{VW}x{VH}','-r',str(FPS),'-i','-','-i',snd(),'-c:v','libx264','-crf','19','-preset','medium','-pix_fmt','yuv420p','-c:a','aac','-b:a','160k','-shortest','-movflags','+faststart',f'{O}/TAROT.mp4'],stdin=subprocess.PIPE)
-for k in range(int(DUR*FPS)):
-    t=k/FPS
-    if t<PICKT:
-        c=hook.copy();lit=int(t-1)%4 if t>=1 else -1
-        for i in range(4):badge(c,i,1,1.35+.08*math.sin(t*9) if i==lit else 1)
-        d=ImageDraw.Draw(c);d.rectangle((0,VH-14,int(VW*t/PICKT),VH),fill=YEL)
-    elif t<PICKT+4*REV:
-        i,u=int((t-PICKT)//REV),(t-PICKT)%REV;c=res[i].copy();q=min(1,u/.55);e=1-(1-q)**3;a=math.cos(math.pi*e);im=FR[i] if a<0 else BK
-        s=.28+.72*e;w=max(6,int(470*s*abs(a)));h=int(760*s);x=BAD[i][0]+(540-BAD[i][0])*e;y=BAD[i][1]+(1130-BAD[i][1])*e;g=im.resize((w,h),Image.LANCZOS);c.paste(g,(int(x-w/2),int(y-h/2)),g)
-    else:
-        c=end.copy()
-        for i in range(4):badge(c,i,1,1.1+.06*math.sin(t*6+i))
-    p.stdin.write(c.tobytes())
-p.stdin.close();assert p.wait()==0
+OK=[1,2,5,9,12,13,14,17,18] # well-kept 1450s cards without nudity; do not widen without looking at tarot_cards/
+pick=J.get('tarot') or random.SystemRandom().sample([i for i in OK if i not in J.get('tarot_last',[])],4)
+J['tarot']=pick;json.dump(J,open(sys.argv[1],'w'),ensure_ascii=False,indent=1)
+subprocess.run([sys.executable,D+'/tarot_reel.py',sys.argv[1],f'{O}/TAROT.mp4'],check=True)
 json.dump(dict(week=RANGE,tarot=[TA[n][0] for n in pick],tarot_ids=pick,readings=[f'{i+1}. {TA[n][0].lower()}: {TA[n][1]} {TA[n][2]}' for i,n in enumerate(pick)],animal_days={AN[i]:ad[i] for i in range(12)},sign_days={SG[i]:sd[i] for i in range(12)}),open(f'{O}/facts.json','w'),ensure_ascii=False,indent=1)
 print(open(f'{O}/facts.json').read())
