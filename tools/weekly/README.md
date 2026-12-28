@@ -19,3 +19,4 @@ Owner order 2026-12-28: every Sunday night to Monday, post this week's fortune a
 - A new KYLAA photo needs its own `motion` and `badges` numbers in the JSON. Test with `python3 tarot_reel.py week.json t 1.45,1.55,3,9` and look at the eyes.
 - After rendering, save the drawn ids as `tarot` in the week JSON so the video can be rebuilt.
 - `card_back.png` is the approved KPOP WITCH card back (clock, moon and stars). The owner chose it on 2026-12-28; do not draw another one.
+- `kylaa_lesson.py` makes the KYLAA single-card posts. Art is the 1909 Pamela Colman Smith printing (public domain, Wikimedia Commons). The Lovers is cropped above the nude figures.
