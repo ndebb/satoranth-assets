@@ -97,7 +97,7 @@ for p in range(3):four(f'{O}/SIGNS_{p+2}.jpg','YOUR SIGN',[(SG[i],SN[i],SD[i],J[
 # --- tarot reel
 OK=[1,2,5,9,12,13,14,17,18] # well-kept 1450s cards without nudity; do not widen without looking at tarot_cards/
 pick=J.get('tarot') or random.SystemRandom().sample([i for i in OK if i not in J.get('tarot_last',[])],4)
-rev=J.get('tarot_rev') or [random.SystemRandom().randrange(2) for _ in range(4)];J['tarot_rev']=rev
+rev=(J.get('tarot_rev') if J.get('tarot') else None) or [random.SystemRandom().randrange(2) for _ in range(4)];J['tarot_rev']=rev
 J['tarot']=pick;json.dump(J,open(sys.argv[1],'w'),ensure_ascii=False,indent=1)
 subprocess.run([sys.executable,D+'/tarot_reel.py',sys.argv[1],f'{O}/TAROT.mp4'],check=True)
 sys.path.insert(0,D);from tarot_text import NAMES,MEAN
